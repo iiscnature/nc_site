@@ -6,51 +6,56 @@ full_width: false
 full_header_width: true
 ---
 
-<div class="team-page grid-container">
-  <h2 class="page-section-title">Club Coordinators (Past & Present)</h2>
+{%- assign current_members = site.data.team.members | where_exp: "m", "m.past != true" -%}
+{%- assign past_members = site.data.team.members | where_exp: "m", "m.past == true" -%}
 
+<div class="team-page grid-container">
+  <h2 class="page-section-title">Club Coordinators</h2>
   <div class="grid grid--p-3">
-    {% for member in site.data.team.members %}
-      <div class="cell cell--12">
-        <div class="card list-card list-card--surface">
-          <div class="list-card__media">
-              {% if member.image %}
-                <img class="team-image-{{ member.image_position | default: 'center' }}" src="{{ member.image }}" alt="{{ member.name }}"/>
-              {% else %}
-                <img class="team-image-{{ member.image_position | default: 'center' }}" src="images/placeholder.jpg" alt="{{ member.name }}"/>
-              {% endif %}
-          </div>
-          <div class="list-card__body">
-            <h3 class="list-card__title">{{ member.name }}</h3>
-            {% if member.position %}
-              <p class="team-position"><strong>{{ member.position }}</strong></p>
-            {% endif %}
-            <p class="team-bio">{{ member.bio }}</p>
-            <div class="team-social">
-              {% if member.linkedin %}
-                <a href="{{ member.linkedin }}" class="button button--outline-info button--sm" target="_blank" rel="noopener">
-                  <i class="fab fa-linkedin" aria-hidden="true"></i>
-                </a>
-              {% endif %}
-              {% if member.twitter %}
-                <a href="{{ member.twitter }}" class="button button--outline-info button--sm" target="_blank" rel="noopener">
-                  <i class="fab fa-twitter" aria-hidden="true"></i>
-                </a>
-              {% endif %}
-              {% if member.instagram %}
-                <a href="https://www.instagram.com/{{ member.instagram }}" class="button button--outline-info button--sm" target="_blank" rel="noopener">
-                  <i class="fab fa-instagram" aria-hidden="true"></i>
-                </a>
-              {% endif %}
-              {% if member.website %}
-                <a href="{{ member.website }}" class="button button--outline-info button--sm" target="_blank" rel="noopener">
-                  <i class="fas fa-globe" aria-hidden="true"></i>
-                </a>
-              {% endif %}
-            </div>
-          </div>
-        </div>
-      </div>
+    {% for member in current_members %}
+      {% include team-card.html member=member %}
     {% endfor %}
   </div>
+
+  {% if past_members.size > 0 %}
+    <h2 class="page-section-title team-section--past">Past Coordinators</h2>
+    <div class="grid grid--p-3">
+      {% for member in past_members %}
+        {% include team-card.html member=member %}
+      {% endfor %}
+    </div>
+  {% endif %}
 </div>
+
+<script>
+  /* AI-generated: clamp long bios to a few lines with a "Read more" toggle.
+     Without JavaScript the full bio is shown. */
+  (function () {
+    var bios = document.querySelectorAll('.team-bio');
+    function update() {
+      bios.forEach(function (bio) {
+        var toggle = bio.nextElementSibling;
+        if (toggle.getAttribute('aria-expanded') === 'true') return;
+        bio.classList.add('team-bio--clamped');
+        var overflows = bio.scrollHeight > bio.clientHeight + 2;
+        toggle.hidden = !overflows;
+        if (!overflows) bio.classList.remove('team-bio--clamped');
+      });
+    }
+    bios.forEach(function (bio) {
+      var toggle = bio.nextElementSibling;
+      toggle.addEventListener('click', function () {
+        var expanded = toggle.getAttribute('aria-expanded') === 'true';
+        toggle.setAttribute('aria-expanded', String(!expanded));
+        toggle.textContent = expanded ? 'Read more' : 'Show less';
+        bio.classList.toggle('team-bio--clamped', expanded);
+      });
+    });
+    var timer;
+    window.addEventListener('resize', function () {
+      clearTimeout(timer);
+      timer = setTimeout(update, 150);
+    });
+    update();
+  })();
+</script>

@@ -1,0 +1,9 @@
+# Instagram posts shown on the homepage ("From our Instagram" section).
+# The club handle itself is set in _config.yml under author.instagram.
+#
+# To feature a post: open it on instagram.com, copy the link from the address bar
+# (e.g. https://www.instagram.com/p/ABC123xyz/ or https://www.instagram.com/reel/ABC123xyz/)
+# and add it below. Put the newest post first. 1–3 posts look best.
+# Leave the list empty to show only the "Follow us" button.
+posts:
+  - https://www.instagram.com/p/Dden9joDxeJ/

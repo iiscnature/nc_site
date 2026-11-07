@@ -230,6 +230,24 @@ When you feature one or more photos earlier in the post (e.g. as a lead photo or
 
 ---
 
+## Typography (Field Notebook System)
+
+The site uses three fonts, each with one job:
+
+| Font | Used for |
+|---|---|
+| **Fraunces** (serif) | Naming things: page titles, headings, card titles, people and event names |
+| **DM Sans** | Explaining things: body text, bios, navigation, buttons, small labels |
+| **Caveat** (handwriting) | Personal notes only: photo captions and polaroid notes |
+
+Write scientific names in Fraunces italic with the `.species` class:
+
+```markdown
+We spotted a Plain Tiger (*Danaus chrysippus*{: .species}) near the lake.
+```
+
+Avoid adding a fourth font; use a different weight or size of these instead.
+
 ## Documentation Links
 - [Event Post Generator Guide](tools/create_event_post.md)
 - [Image Optimization Guide](tools/convert_images.md)

@@ -6,3 +6,6 @@ vendor
 Gemfile.lock
 __pycache__/
 *.pyc
+
+# Local design notes (not published yet)
+DESIGN.md

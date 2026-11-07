@@ -1,13 +1,13 @@
 members:
   - name: Manish Tamta
     position: Convenor
-    image: images/team/manish.jpeg
+    image: images/team/manish.webp
     bio: A PhD scholar in cosmology and astrophysics, and a nature enthusiast at heart. I’m fascinated by birds, butterflies, mushrooms, and many small wonders of the natural world. Having grown up in Uttarakhand, I’ve always enjoyed being outdoors and exploring new landscapes, usually with a camera in hand. At the Nature Club, I help with outreach and organising events, and initiated a campus cleaning drive to encourage greater awareness and participation in keeping our surroundings clean. I hope to bring more people closer to nature and encourage the IISc community to explore and appreciate the natural world.
 
   - name: Utsav Biswas  
     bio: A PhD at the Centre for Ecological Sciences, I’m fascinated by nature. Specific interests include mainly birds, butterflies, dragonflies & damselflies, also entire ecosystem level phenomena. And of course, simply spending leisure time in nature needs no mention. I like to go on bird and butterfly walks & have conducted surveys, both on and off campuses, often with WWF. I prefer short groups for these walks. Oh yes..love photography!
     position: Convenor
-    image: images/team/utsav.jpg
+    image: images/team/utsav.webp
     # AI-generated: crop anchor for the fixed portrait frame.
     image_position: bottom
     github: 
@@ -16,7 +16,7 @@ members:
 
   - name: Naman
     bio :  I have a deep interest in trekking and adventure, and I enjoy exploring diverse natural terrains including landscapes, caves, hills, mountains, and coastal region 
-    image: images/team/naman.jpeg
+    image: images/team/naman.webp
     # AI-generated: crop anchor for the fixed portrait frame.
     image_position: top
     email:
@@ -24,26 +24,30 @@ members:
 
   - name: Subhasmita Patro 
     bio: Electrical engineer turned behavioural eco-endocrinologist. My current research focuses on signalling and communication in lizards, with an emphasis on the physiological mechanisms that underlie these behaviours. In my free time, I enjoy exploring and learning about the animals and plants around me, particularly birds, insects and mushrooms, and all things weird and colorful. 
-    image: images/team/subhasmita.jpg
+    image: images/team/subhasmita.webp
     email: subhasmitap@iisc.ac.in
+    past: true
 
   - name: Kedar Wagh
     bio: A herpetofauna enthusiast and occasional wildlife (herp) photographer. Interested in finding rare wild things. Loves often ignored and unpopular fauna. Organizes campus night walks and is actively involved in planning and coordinating several other nature walks and nature club events. Nature Club Coordinator (2023-25)
-    image: images/team/kedar.jpg
+    image: images/team/kedar.webp
     email: kedars@iisc.ac.in
+    # Past coordinators are listed in a separate section on the team page.
+    past: true
 
   - name : Yogesh 
     bio : A bushwalker and quiet observer of the wild, with a deep fascination for reptiles and an ever-growing interest in mammals and birds. Finds unmatched beauty in forests, mountains, and desert landscapes. My research focuses on developing next-gen antibodies against snake venoms and studying the ecological behaviour of snakes in the wild. A street photographer by instinct and a wildlife and bird photographer by passion, I serve as the Nature Club coordinator since 2024, actively planning treks, nature walks, and events that connect people with the wild wonders. 
     email : yogeshkumar@iisc.ac.in 
-    image: images/team/yogesh.jpg
+    image: images/team/yogesh.webp
     linkedin:
     twitter: 
 
   - name: Sagarika Jaiswal 
     bio: I like observing strange behaviour and colourful beings. So, I joined IISc Nature Club while pursuing PhD in Cognitive Neuroscience as my side quest. I love admiring birds, butterflies, trees and poking at mushrooms. 
-    image: images/team/sagarika.jpg
+    image: images/team/sagarika.webp
     image_position: top
     email: sagarikaj@iisc.ac.in 
+    past: true
 
   - name: Abhishek Uppar 
     bio: Is a researcher at CSA, and Is always enthusiastic to hear and understand birds, trees and insects (in that order). He wishes to contribute to maintaining and managing the online footprint for the club. 
@@ -53,11 +57,11 @@ members:
   - name: Aqreeb Khan
     bio: Cell biologist by day, and nature enthusiast all the time. I especially find joy in birdwatching, and I love finding creative ways to bring nature into art. Whether it’s designing posters or hosting fun nature-art events, I enjoy combining my love for nature and creativity. 
     email: aqreebkhan@iisc.ac.in
-    image: images/team/aqreeb.jpeg
+    image: images/team/aqreeb.webp
 
   - name: Siddharth Fitwe 
     bio: Biotech engineer with an interest for ecology and evolution. Thrive in the forest and am excited by snakes, colourful birds and wildlife in general.  In love with macrofungi (mushrooms)- ID, photography, collecting samples for documentation and research. Currently working on generating bioethanol from seaweed biomass using fungal enzymes.  (instagram ars_fungorum) 
-    image: images/team/siddharth.jpg
+    image: images/team/siddharth.webp
     email: siddharth.fitwe@gmail.com
     instagram: ars_fungorum
 
@@ -66,8 +70,9 @@ members:
   - name: Shaurya Rahul Narlanka 
     position:
     bio: I have a deep interest in birds and generally all of nature. When I am not looking into the skies or the ground, I conduct research to improve energy access for all. 
-    image: images/team/rahul.jpg
+    image: images/team/rahul.webp
     email: rahulnarlanka@gmail.com 
+    past: true
  
  
 

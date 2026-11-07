@@ -11,7 +11,7 @@
   border-radius: 0rem;
 }
 .card--polaroid .card__header {
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'Fraunces', Georgia, serif;
   font-size: 1.5rem;
   text-align: center;
   color: $main-color-1;
@@ -26,7 +26,7 @@
 
 .card--compact {
   display: block;
-  padding: 1.2rem 1rem;
+  padding: 1.4rem 1rem;
   text-align: center;
   text-decoration: none;
 }
@@ -36,14 +36,22 @@
 }
 
 .card--compact .card__icon {
-  display: block;
-  margin-bottom: 0.8rem;
-  font-size: 2.8rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  margin-bottom: 0.9rem;
+  border-radius: 50%;
+  font-size: 1.3rem;
+  background-color: mix($main-color-2, $background-color, 20%);
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .card--compact .card__title {
   margin: 0 0 0.3rem;
-  font-size: 1.2rem;
+  font-size: 1.25rem;
+  font-weight: 600;
   color: $text-color-d;
 }
 
@@ -55,7 +63,20 @@
 
 .card--accent {
   background-color: $background-color;
-  border-top: 3px solid $main-color-1;
+  border: 1px solid rgba($main-color-1, 0.12);
+  box-shadow: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.card--accent:hover,
+.card--accent:focus-visible {
+  border-color: $main-color-2;
+  box-shadow: 0 8px 20px rgba($main-color-1, 0.1);
+  transform: translateY(-2px);
+}
+.card--accent:hover .card__icon,
+.card--accent:focus-visible .card__icon {
+  color: $text-color-1;
+  background-color: $main-color-1;
 }
 
 .card--accent .card__icon {
@@ -78,7 +99,8 @@
 .home-category-section {
   background-color: mix($main-color-2, $background-color, 8%);
 }
-.home-featured-label {
+.home-featured-label,
+.team-position {
   margin-bottom: 0.5rem;
   color: $text-color-l;
   font-size: 0.85rem;
@@ -86,17 +108,23 @@
   text-transform: uppercase;
 }
 .home-featured-link {
-  margin-left: 0.5rem;
-  font-size: 0.8rem;
+  font-weight: 600;
   text-decoration: none;
 }
+.home-featured-link:hover {
+  text-decoration: underline;
+}
 .home-archive-button {
-  display: inline-block;
-  padding: 0.72rem 1.3rem;
-  border: 1px solid $main-color-1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.7rem 1.4rem;
+  border: 1.5px solid $main-color-1;
   border-radius: 999px;
   text-decoration: none;
   font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
   transition: all 0.2s ease;
 }
 .home-archive-button:hover,
@@ -104,6 +132,55 @@
   color: $text-color-1;
   background-color: $main-color-1;
   transform: translateY(-1px);
+}
+
+/* AI-generated: "field notebook" type system, applied site-wide.
+   - Fraunces (serif)    → naming things: headings, card titles, people and event names.
+   - DM Sans (base font) → explaining things: body text, bios, nav, buttons, labels.
+   - Caveat (handwriting)→ personal notes only: photo captions and polaroid notes.
+   - Fraunces italic     → scientific names, via the .species class. */
+$font-display: ('Fraunces', Georgia, serif);
+h1, h2, h3, h4, h5, h6,
+.card__header,
+.card__title {
+  font-family: $font-display;
+  font-optical-sizing: auto;
+  letter-spacing: -0.01em;
+}
+h1, h2, h3 {
+  font-weight: 600;
+}
+h4, h5, h6,
+.card__header,
+.card__title,
+.list-card__title {
+  font-weight: 500;
+}
+/* Small all-caps labels stay in the body font even when the markup is a heading. */
+.home-featured-label,
+.team-position {
+  font-family: map-get($base, font-family);
+  font-weight: 600;
+}
+.species {
+  font-family: $font-display;
+  font-style: italic;
+  font-weight: 400;
+}
+
+/* Homepage Instagram section: embeds are fixed-width iframes, so wrap them in a centred flex row. */
+.home-instagram-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  padding: 0 1rem;
+}
+.home-instagram-grid .instagram-media {
+  flex: 1 1 18rem;
+  min-width: 0 !important;
+  max-width: 26rem !important;
+  margin: 0 !important;
 }
 
 /* AI-generated: shared list-card layout for people, events, and similar entries. */
@@ -180,20 +257,27 @@
 .team-page .list-card {
   grid-template-columns: minmax(0, 11rem) minmax(0, 1fr);
 }
-.team-page .list-card__media,
-.team-page .list-card__media img {
-  width: 11rem;
-  height: auto;
+/* AI-generated: fixed 4:5 portrait frame; photos are cropped with object-fit: cover
+   and anchored via the .team-image-* classes (image_position in _data/team.yml). */
+.team-page .list-card {
+  align-items: start;
+  padding: 1.25rem;
+}
+.team-page .list-card__body {
+  padding: 0;
 }
 .team-page .list-card__media {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  width: 11rem;
+  height: auto;
+  aspect-ratio: 4 / 5;
+}
+/* Theme's `.card > :first-child` rounds only the top corners; round all four evenly. */
+.team-page .list-card > .list-card__media {
+  border-radius: map-get($base, border-radius-sm);
 }
 .team-page .list-card__media img {
-  max-width: 100%;
-  max-height: 20rem;
-  object-fit: contain;
+  width: 100%;
+  height: 100%;
 }
 .list-card__title {
   margin: 0 0 0.35rem;
@@ -233,12 +317,64 @@
   font-size: 1rem;
   line-height: map-get($base, line-height);
 }
-.team-position {
-  margin-bottom: 0.5rem;
+/* AI-generated: long bios are clamped by the script in team.html. */
+.team-bio--clamped {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 5;
+  line-clamp: 5;
+  overflow: hidden;
+}
+.team-bio__toggle {
+  margin-top: 0.35rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: $main-color-1;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.team-bio__toggle:hover,
+.team-bio__toggle:focus-visible {
+  text-decoration: underline;
+}
+.team-bio__toggle[hidden] {
+  display: none;
+}
+.team-section--past {
+  margin-top: 3rem;
 }
 .team-social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
   margin-top: 1rem;
-  text-align: left;
+}
+/* AI-generated: icon-sized variant of the theme's pill button (.home-archive-button). */
+.team-social__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  font-size: 1rem;
+}
+/* AI-generated: initials tile shown when a member has no photo. */
+.team-initials {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  background-color: mix($main-color-1, $background-color, 20%);
+  color: $main-color-1;
+  font-size: 3rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  user-select: none;
 }
 
 .resources-page .cell {
@@ -290,20 +426,17 @@
   .team-page .list-card {
     display: block;
   }
-  .team-page .list-card__media,
-  .team-page .list-card__media img {
-    width: 100%;
-  }
   .team-page .list-card__media {
-    aspect-ratio: auto;
+    width: 100%;
+    max-width: 14rem;
+    margin: 0 auto;
+    aspect-ratio: 4 / 5;
   }
-  .team-page .list-card__media img {
-    width: auto;
-    max-height: 28rem;
-  }
-  .list-card__body,
-  .team-page .list-card__body {
+  .list-card__body {
     padding: 1.25rem;
+  }
+  .team-page .list-card__body {
+    padding: 1.25rem 0 0;
   }
 }
 

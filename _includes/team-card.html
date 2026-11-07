@@ -1,0 +1,52 @@
+{%- comment -%}
+  AI-generated: one team member card. Usage: {% include team-card.html member=member %}
+{%- endcomment -%}
+{%- assign member = include.member -%}
+{%- assign name = member.name | strip -%}
+{%- assign bio_id = name | slugify | prepend: 'bio-' -%}
+<div class="cell cell--12">
+  <div class="card list-card list-card--surface">
+    <div class="list-card__media">
+      {% if member.image %}
+        <img class="team-image-{{ member.image_position | default: 'center' }}" src="{{ member.image }}" alt="{{ name }}" width="600" height="750" loading="lazy" decoding="async"/>
+      {% else %}
+        {% assign name_parts = name | split: ' ' %}
+        <div class="team-initials" role="img" aria-label="{{ name }}">
+          {{ name_parts.first | slice: 0 }}{% if name_parts.size > 1 %}{{ name_parts.last | slice: 0 }}{% endif %}
+        </div>
+      {% endif %}
+    </div>
+    <div class="list-card__body">
+      <h3 class="list-card__title">{{ name }}</h3>
+      {% if member.position %}
+        <p class="team-position"><strong>{{ member.position }}</strong></p>
+      {% endif %}
+      <p class="team-bio" id="{{ bio_id }}">{{ member.bio | strip }}</p>
+      <button type="button" class="team-bio__toggle" aria-expanded="false" aria-controls="{{ bio_id }}" hidden>Read more</button>
+      {% if member.linkedin or member.twitter or member.instagram or member.website %}
+        <div class="team-social">
+          {% if member.linkedin %}
+            <a href="{{ member.linkedin }}" class="home-archive-button team-social__link" target="_blank" rel="noopener" aria-label="{{ name }} on LinkedIn">
+              <i class="fab fa-linkedin" aria-hidden="true"></i>
+            </a>
+          {% endif %}
+          {% if member.twitter %}
+            <a href="{{ member.twitter }}" class="home-archive-button team-social__link" target="_blank" rel="noopener" aria-label="{{ name }} on Twitter">
+              <i class="fab fa-twitter" aria-hidden="true"></i>
+            </a>
+          {% endif %}
+          {% if member.instagram %}
+            <a href="https://www.instagram.com/{{ member.instagram }}" class="home-archive-button team-social__link" target="_blank" rel="noopener" aria-label="{{ name }} on Instagram">
+              <i class="fab fa-instagram" aria-hidden="true"></i>
+            </a>
+          {% endif %}
+          {% if member.website %}
+            <a href="{{ member.website }}" class="home-archive-button team-social__link" target="_blank" rel="noopener" aria-label="{{ name }}'s website">
+              <i class="fas fa-globe" aria-hidden="true"></i>
+            </a>
+          {% endif %}
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</div>

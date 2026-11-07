@@ -108,6 +108,14 @@
       </li>
     {%- endif -%}
 
+    {%- if _author.instagram -%}
+      <li title="{{ _locale_string_follow | replace: '[NAME]', 'Instagram' }}">
+        <a class="button button--circle instagram-button" itemprop="sameAs" href="https://www.instagram.com/{{ _author.instagram }}" target="_blank" rel="noopener">
+          <i class="fab fa-instagram" aria-hidden="true"></i>
+        </a>
+      </li>
+    {%- endif -%}
+
     {%- if _author.npm -%}
       <li title="{{ _locale_string_follow | replace: '[NAME]', 'npm' }}">
         <a class="button button--circle npm-button" itemprop="sameAs" href="https://www.npmjs.com/~{{ _author.npm }}" target="_blank">
